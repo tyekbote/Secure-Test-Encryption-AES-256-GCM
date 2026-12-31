@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A browser-based AES-256-GCM text encryption and decryption mini project.">
+  <title>SecureText | AES-256-GCM</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="SecureText home"><span class="brand-icon">⌑</span> SecureText</a>
+    <nav aria-label="Main navigation">
+      <button class="nav-link active" data-view="home">Home</button>
+      <button class="nav-link" data-view="encrypt">Encrypt</button>
+      <button class="nav-link" data-view="decrypt">Decrypt</button>
+      <button class="nav-link" data-view="history">History</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home-view" class="view active">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">PRIVATE BY DESIGN · BROWSER-BASED</span>
+          <h1>Keep your messages<br><span>confidential.</span></h1>
+          <p>Protect readable text with authenticated AES-256-GCM encryption. Encrypt with a password, then decrypt with the same password.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-go="encrypt">Start encrypting <span>→</span></button>
+            <button class="btn btn-secondary" data-go="decrypt">Decrypt a message</button>
+          </div>
+          <div class="security-note"><span class="status-dot"></span> Encryption happens locally in your browser. Passwords are not saved.</div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="lock-card"><div class="lock-shackle"></div><div class="lock-body"><span>✦</span></div></div>
+          <div class="float-tag tag-top">AES · 256 BIT</div><div class="float-tag tag-bottom">GCM AUTHENTICATED</div>
+        </div>
+      </div>
+      <div class="section-heading"><span class="eyebrow">HOW IT WORKS</span><h2>Three simple steps</h2></div>
+      <div class="steps">
+        <article class="step-card"><span class="step-number">01</span><div class="step-icon">✎</div><h3>Enter your message</h3><p>Type or paste the text you want to protect.</p></article>
+        <article class="step-card"><span class="step-number">02</span><div class="step-icon">⌑</div><h3>Set a password</h3><p>A key is derived from your password using PBKDF2.</p></article>
+        <article class="step-card"><span class="step-number">03</span><div class="step-icon">✓</div><h3>Encrypt or decrypt</h3><p>Get encrypted text or recover it with the correct password.</p></article>
+      </div>
+      <div class="info-strip"><div><span class="eyebrow">CRYPTOGRAPHY</span><h3>AES-256-GCM + PBKDF2</h3><p>Random salt and IV are generated for each encryption. GCM also verifies that encrypted data has not been modified.</p></div><div class="info-pill">Web Crypto API</div></div>
+    </section>
+
+    <section id="encrypt-view" class="view tool-view">
+      <div class="page-intro"><span class="eyebrow">SECURE YOUR TEXT</span><h1>Encrypt a message</h1><p>Convert readable text into encrypted data that can only be opened with the matching password.</p></div>
+      <div class="workspace">
+        <div class="panel">
+          <label for="plainText">Your message <span class="optional">PLAIN TEXT</span></label>
+          <textarea id="plainText" placeholder="Type your confidential message here..." rows="7"></textarea>
+          <div class="field-meta"><span id="plainCount">0 characters</span><button class="text-button" id="clearPlain">Clear text</button></div>
+          <label for="encryptPassword">Secret password</label>
+          <div class="password-wrap"><input id="encryptPassword" type="password" autocomplete="new-password" placeholder="Enter a strong password"><button class="eye-button" data-toggle="encryptPassword" aria-label="Show password">Show</button></div>
+          <p class="hint">Use a password you can remember. It is not stored or sent anywhere.</p>
+          <button class="btn btn-primary full-btn" id="encryptBtn"> <span>⌑</span> Encrypt message</button>
+        </div>
+        <div class="panel output-panel">
+          <div class="output-heading"><div><label>Encrypted result</label><p class="hint">Your shareable encrypted package</p></div><span class="result-icon">↗</span></div>
+          <textarea id="encryptedOutput" class="output-area" rows="9" readonly placeholder="Your encrypted text will appear here..."></textarea>
+          <div class="output-actions"><button class="btn btn-secondary" id="copyEncrypted">Copy result</button><button class="btn btn-ghost" id="downloadEncrypted">Download .txt</button></div>
+          <div class="security-box"><span>✓</span><p><strong>Authenticated encryption</strong><br>Any incorrect password or modified encrypted data will cause decryption to fail.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="decrypt-view" class="view tool-view">
+      <div class="page-intro"><span class="eyebrow">RESTORE YOUR MESSAGE</span><h1>Decrypt a message</h1><p>Paste a SecureText encrypted package and enter the password used to encrypt it.</p></div>
+      <div class="workspace">
+        <div class="panel">
+          <label for="cipherText">Encrypted package <span class="optional">CIPHERTEXT JSON</span></label>
+          <textarea id="cipherText" placeholder="Paste the complete encrypted JSON package here..." rows="8"></textarea>
+          <label for="decryptPassword">Secret password</label>
+          <div class="password-wrap"><input id="decryptPassword" type="password" autocomplete="current-password" placeholder="Enter the original password"><button class="eye-button" data-toggle="decryptPassword" aria-label="Show password">Show</button></div>
+          <button class="btn btn-primary full-btn" id="decryptBtn"><span>⌑</span> Decrypt message</button>
+        </div>
+        <div class="panel output-panel">
+          <div class="output-heading"><div><label>Decrypted message</label><p class="hint">Original readable text</p></div><span class="result-icon">✓</span></div>
+          <textarea id="decryptedOutput" class="output-area" rows="9" readonly placeholder="Your original message will appear here..."></textarea>
+          <div class="output-actions"><button class="btn btn-secondary" id="copyDecrypted">Copy result</button><button class="btn btn-ghost" id="clearDecrypt">Clear fields</button></div>
+          <div class="security-box"><span>i</span><p><strong>Keep your password private</strong><br>If you lose the password, the encrypted message cannot be recovered.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="history-view" class="view tool-view">
+      <div class="page-intro"><span class="eyebrow">CURRENT BROWSER SESSION</span><h1>Recent activity</h1><p>Only operation type and time are listed. Message contents and passwords are never added to this history.</p></div>
+      <div class="panel history-panel"><div class="history-top"><h3>Activity log</h3><button class="text-button" id="clearHistory">Clear history</button></div><div id="historyList" class="history-list"><div class="empty-state"><span>◷</span><p>No activity yet</p><small>Your recent encryption and decryption actions will appear here.</small></div></div></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <footer><span>SecureText</span><span>Educational mini project · AES-256-GCM</span><span>Made for privacy</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
